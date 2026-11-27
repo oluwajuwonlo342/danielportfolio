@@ -33,7 +33,7 @@
     .container{width:min(1160px,92%);margin:auto}
 
     /* =========================================
-       DESIGN-TO-CODE ARCHITECT PRELOADER
+       DESIGN-TO-CODE ARCHITECT PRELOADER (15s)
        ========================================= */
     .preloader{
       position:fixed;inset:0;z-index:99999;
@@ -60,7 +60,8 @@
       transition:opacity .4s ease;
     }
     .preloader.done .preloader-grid,
-    .preloader.done .preloader-stage{opacity:0;transform:scale(.94)}
+    .preloader.done .preloader-stage,
+    .preloader.done .skip-intro{opacity:0;transform:scale(.94)}
 
     .preloader-stage{
       position:relative;z-index:3;
@@ -70,7 +71,7 @@
       transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);
     }
 
-    /* Figma Artboard Wireframe Animation */
+    /* Figma Artboard Wireframe Animation (Paced for 15s) */
     .artboard-box{
       position:relative;
       width:240px;height:150px;
@@ -99,7 +100,7 @@
 
     .wire-nav{
       height:12px;border-radius:6px;background:rgba(255,255,255,.08);
-      margin-bottom:14px;width:0;animation:growBar .6s ease forwards .15s;
+      margin-bottom:14px;width:0;animation:growBar 2.2s ease forwards .8s;
     }
     .wire-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;height:86px}
     .wire-hero{
@@ -107,7 +108,7 @@
       padding:10px;display:flex;flex-direction:column;justify-content:center;gap:7px;
       background:linear-gradient(135deg,rgba(255,122,0,.16),transparent);
       opacity:0;transform:translateY(8px);
-      animation:popBlock .5s ease forwards .45s;
+      animation:popBlock 1.5s ease forwards 3.4s;
     }
     .wire-line{height:7px;border-radius:4px;background:rgba(255,255,255,.7)}
     .wire-line.accent{background:var(--accent);width:65%}
@@ -116,7 +117,7 @@
       border-radius:10px;border:1px solid rgba(255,122,0,.4);
       background:rgba(255,122,0,.08);
       opacity:0;transform:scale(.85);
-      animation:popBlock .5s ease forwards .75s;
+      animation:popBlock 1.5s ease forwards 6.5s;
     }
 
     /* Animated Figma Multiplayer Cursor */
@@ -124,7 +125,7 @@
       position:absolute;z-index:5;
       top:72%;left:78%;
       pointer-events:none;
-      animation:cursorPath 2.1s cubic-bezier(.4,0,.2,1) infinite;
+      animation:cursorPath 4.2s cubic-bezier(.4,0,.2,1) infinite;
     }
     .figma-tag{
       background:var(--accent);color:#111;
@@ -160,13 +161,22 @@
       height:100%;width:0%;
       background:linear-gradient(90deg,var(--accent),#ffd0a6);
       border-radius:99px;
-      transition:width .12s linear;
     }
     .loader-percent{
       font-family:'JetBrains Mono',monospace;
       font-size:1.35rem;font-weight:700;letter-spacing:-.04em;
       color:#fff;min-width:58px;text-align:right;
     }
+
+    .skip-intro{
+      position:fixed;bottom:28px;right:28px;z-index:4;
+      background:rgba(255,255,255,.06);color:#aaa;
+      border:1px solid rgba(255,255,255,.14);
+      font-family:'JetBrains Mono',monospace;
+      font-size:.72rem;padding:8px 14px;border-radius:999px;
+      cursor:pointer;transition:.25s;
+    }
+    .skip-intro:hover{color:#fff;border-color:var(--accent);background:rgba(255,122,0,.14)}
 
     @keyframes growBar{to{width:100%}}
     @keyframes popBlock{to{opacity:1;transform:none}}
@@ -292,7 +302,7 @@
 </head>
 
 <body class="preloading">
-  <!-- DESIGN-TO-CODE PRELOADER -->
+  <!-- DESIGN-TO-CODE PRELOADER (15 SECONDS) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-curtain top"></div>
     <div class="preloader-curtain bottom"></div>
@@ -325,7 +335,7 @@
       </div>
 
       <div class="code-ticker" id="loaderStatus">
-        <span>&lt;/&gt;</span> Compiling UI components &amp; case studies...
+        <span>01</span> Drafting Figma wireframes...
       </div>
 
       <div class="loader-bottom">
@@ -335,6 +345,8 @@
         <div class="loader-percent" id="loaderPercent">0%</div>
       </div>
     </div>
+
+    <button class="skip-intro" id="skipIntro" type="button">Skip Intro →</button>
   </div>
 
   <div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
@@ -494,47 +506,69 @@
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
 /* =========================================
-   DESIGN-TO-CODE PRELOADER SEQUENCE
+   DESIGN-TO-CODE PRELOADER (15 SECONDS)
    ========================================= */
 (function initPreloader(){
-  const preloader=$('#preloader'), bar=$('#loaderBar'), pct=$('#loaderPercent'), status=$('#loaderStatus');
+  const preloader=$('#preloader'), bar=$('#loaderBar'), pct=$('#loaderPercent'), status=$('#loaderStatus'), skipBtn=$('#skipIntro');
   if(!preloader || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.body.classList.remove('preloading');
     document.body.classList.add('loaded');
     return;
   }
 
+  const TOTAL_DURATION = 15000; // 15 seconds
+  const startTime = performance.now();
+  let finished = false;
+
   const stages=[
-    {at:0,  text:'<span>01</span> Drafting Figma wireframes...'},
-    {at:32, text:'<span>02</span> Compiling React & UI tokens...'},
-    {at:68, text:'<span>03</span> Mounting case studies...'},
-    {at:92, text:'<span>✓</span> Ready to explore.'}
+    {at:0,  text:'<span>01</span> Initializing Figma canvas &amp; grid...'},
+    {at:22, text:'<span>02</span> Drafting responsive wireframes...'},
+    {at:48, text:'<span>03</span> Compiling React &amp; UI tokens...'},
+    {at:74, text:'<span>04</span> Mounting Ardent Creatives &amp; case studies...'},
+    {at:94, text:'<span>✓</span> Experience compiled. Opening stage...'}
   ];
 
-  let progress=0;
-  const interval=setInterval(()=>{
-    const step=progress<70 ? Math.floor(Math.random()*6)+3 : Math.floor(Math.random()*4)+2;
-    progress=Math.min(100,progress+step);
-    bar.style.width=progress+'%';
-    pct.textContent=progress+'%';
+  function completePreloader(){
+    if(finished) return;
+    finished = true;
+    bar.style.width = '100%';
+    pct.textContent = '100%';
+    status.innerHTML = stages[stages.length - 1].text;
+
+    setTimeout(()=>{
+      preloader.classList.add('done');
+      document.body.classList.remove('preloading');
+      document.body.classList.add('loaded');
+      setTimeout(()=>preloader.remove(), 1100);
+    }, 350);
+  }
+
+  if(skipBtn) skipBtn.addEventListener('click', completePreloader);
+
+  function tick(now){
+    if(finished) return;
+    const elapsed = now - startTime;
+    const ratio = Math.min(1, elapsed / TOTAL_DURATION);
+    const currentPct = Math.floor(ratio * 100);
+
+    bar.style.width = (ratio * 100).toFixed(2) + '%';
+    pct.textContent = currentPct + '%';
 
     for(let i=stages.length-1;i>=0;i--){
-      if(progress>=stages[i].at){
-        status.innerHTML=stages[i].text;
+      if(currentPct >= stages[i].at){
+        status.innerHTML = stages[i].text;
         break;
       }
     }
 
-    if(progress>=100){
-      clearInterval(interval);
-      setTimeout(()=>{
-        preloader.classList.add('done');
-        document.body.classList.remove('preloading');
-        document.body.classList.add('loaded');
-        setTimeout(()=>preloader.remove(),1100);
-      },320);
+    if(ratio < 1){
+      requestAnimationFrame(tick);
+    } else {
+      completePreloader();
     }
-  },42);
+  }
+
+  requestAnimationFrame(tick);
 })();
 
 /* Cursor */
