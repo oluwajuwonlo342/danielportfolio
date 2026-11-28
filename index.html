@@ -393,7 +393,19 @@
           <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="web">Web</button><button class="filter" data-filter="uiux">UI/UX</button><button class="filter" data-filter="product">Product</button>
         </div>
         <div class="projects">
-          <!-- FEATURED AGENCY & SAAS PROJECTS -->
+          <!-- FEATURED SAAS & AGENCY PROJECTS -->
+          <article class="project reveal" data-type="web product" data-project="13">
+            <div class="project-image">
+              <img src="poultrypro.png" alt="PoultryPro Farm Management SaaS">
+              <div class="project-overlay"><span>View case study <i class="bi bi-arrow-right"></i></span></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><h3>PoultryPro</h3><span class="project-link">Explore <i class="bi bi-arrow-up-right"></i></span></div>
+              <p>Multi-tenant poultry farm management SaaS with AI assistant, flock tracking, and financial ledgers.</p>
+              <div class="tags"><span class="tag">Web</span><span class="tag">Product</span><span class="tag">React / AI</span></div>
+            </div>
+          </article>
+
           <article class="project reveal" data-type="web uiux product" data-project="11">
             <div class="project-image">
               <img src="ardent-agency.png" alt="Ardent Creatives Agency Website">
@@ -524,7 +536,7 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
     {at:0,  text:'<span>01</span> Initializing Figma canvas &amp; grid...'},
     {at:22, text:'<span>02</span> Drafting responsive wireframes...'},
     {at:48, text:'<span>03</span> Compiling React &amp; UI tokens...'},
-    {at:74, text:'<span>04</span> Mounting Ardent Creatives &amp; case studies...'},
+    {at:74, text:'<span>04</span> Mounting PoultryPro, Ardent Creatives &amp; case studies...'},
     {at:94, text:'<span>✓</span> Experience compiled. Opening stage...'}
   ];
 
@@ -618,7 +630,8 @@ const projectData=[
  {title:'Achievers Cleaning Services',text:'A professional website for a cleaning services company, presenting its services and making it easy for clients to get in touch.',link:'https://achievers-cleaning-services.netlify.app/'},
  {title:'AanuOre Services',text:'A website for a solar and renewable energy company, with quote requests, project showcases and a custom admin panel.',link:'https://aanuoreservices.com/'},
  {title:'Ardent Creatives',text:'Full-service digital, brand, and operations agency website serving businesses across Nigeria, the UK, and Europe—complete with custom CMS, journal, and automated lead workflows.',link:'https://www.theardentcreatives.com/'},
- {title:'Ardent Creatives HRMS',text:'Internal People & Operations Management System built for Ardent Creatives to streamline employee workspaces, leave requests, department structures, and daily task workflows.',link:'https://hrms.theardentcreatives.com/'}
+ {title:'Ardent Creatives HRMS',text:'Internal People & Operations Management System built for Ardent Creatives to streamline employee workspaces, leave requests, department structures, and daily task workflows.',link:'https://hrms.theardentcreatives.com/'},
+ {title:'PoultryPro',text:'Multi-tenant poultry farm management SaaS featuring batch and egg production analytics, feed inventory tracking, vaccination alerts, financial ledgers, role-based access, and an AI Smart Farm Assistant.',link:'https://poultrypro-qs6n.onrender.com/'}
 ];
 
 const modal=$('#projectModal');
