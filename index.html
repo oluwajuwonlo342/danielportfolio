@@ -501,7 +501,7 @@
           <div class="field"><label>Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
           <div class="field"><label>Message</label><textarea id="message" required placeholder="Tell me about your project..."></textarea></div>
           <button class="submit" type="submit">Send message <i class="bi bi-arrow-up-right"></i></button>
-          <div class="form-status" id="status">Thanks! Your message is ready to be sent.</div>
+          <div class="form-status" id="status">Opening Gmail with your pre-filled message...</div>
         </form>
       </div>
     </section>
@@ -644,7 +644,26 @@ function showTest(n){ti=n;testimonials.forEach((x,i)=>x.classList.toggle('active
 dots.forEach((d,i)=>d.onclick=()=>showTest(i));setInterval(()=>showTest((ti+1)%testimonials.length),5000);
 
 /* Contact */
-$('#contactForm').onsubmit=e=>{e.preventDefault();$('#status').style.display='block';e.target.reset()};
+$('#contactForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#name').value.trim();
+  const email = $('#email').value.trim();
+  const message = $('#message').value.trim();
+
+  const recipient = 'oluwajuwonloadedayo69@gmail.com';
+  const subject = encodeURIComponent(`New Portfolio Inquiry from ${name}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+  );
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}&body=${body}`;
+  const status = $('#status');
+  status.textContent = 'Opening Gmail with your pre-filled message...';
+  status.style.display = 'block';
+
+  window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  e.target.reset();
+};
 
 /* Theme */
 let dark=false;$('#themeBtn').onclick=()=>{
